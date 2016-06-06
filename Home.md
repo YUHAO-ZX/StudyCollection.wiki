@@ -1,1 +1,1 @@
-Welcome to the StudyCollection wiki!
+maven test
