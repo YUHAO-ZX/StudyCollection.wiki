@@ -11,4 +11,4 @@
 - `<plugins>`->`<plugin>`指定插件
 
 ***
-应用：使用profile,resource->filtering来实现多环境多套配置，然后用命令：maven package -P`<profile中定于ide环境id>`
+应用：使用profile,resource->filtering来实现多环境多套配置，然后用命令：maven package -P`<profile中定义的环境id>`
