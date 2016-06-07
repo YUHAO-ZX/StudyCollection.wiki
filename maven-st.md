@@ -61,5 +61,36 @@ eg.
                     <exclude>eclipse-code-formatter.xml</exclude>
                 </excludes>
             </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+                <includes>
+                    <include>**/*.*</include>
+                </includes>
+                <excludes>
+                    <exclude>eclipse-code-formatter.xml</exclude>
+                </excludes>
+            </resource>
+        <resources>
 </build>
 ```
+
+打包
+```
+maven package -Pstage
+```
+
+其他：java代码获取当前环境地址
+```
+Thread.currentThread().getContextClassLoader().getResource("conf.properties").getPath()
+```
+这种用法，需要在src/main/resources   下定义conf.properties
+
+然后写入：
+```
+PASSPORT_URL=${passport.url}
+PASSPORT_KEY=${passport.key}
+PASSPORT_RPC_HOST=${PASSPORT_RPC_HOST}
+PASSPORT_RPC_PORT=${PASSPORT_RPC_PORT}
+```
+实现java获取当前环境地址
