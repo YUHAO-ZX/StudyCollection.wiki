@@ -12,3 +12,54 @@
 
 ***
 应用：使用profile,resource->filtering来实现多环境多套配置，然后用命令：maven package -P`<profile中定义的环境id>`
+
+eg.
+定义多套变量
+```
+<profiles>
+        <profile>
+            <id>dev</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <build>
+                <filters>
+                    <!-- <filter>src/main/resources/test/config.properties</filter> -->
+                    <filter>src/main/resources/dev/config.properties</filter>
+                </filters>
+            </build>
+            <properties>
+                <env>devcd</env>
+            </properties>
+        </profile>
+        <profile>
+            <id>stage</id>
+            <build>
+                <filters>
+                    <filter>src/main/resources/stage/config.properties</filter>
+                </filters>
+            </build>
+            <properties>
+                <env>STAG</env>
+            </properties>
+        </profile>
+<profiles>
+```
+设置资源位置和变量替换方案`<filtering>`
+```
+<build>
+        <finalName>show</finalName>
+        <resources>
+            <resource>
+                <directory>src/main/java</directory>
+                <filtering>true</filtering>
+                <includes>
+                    <include>**/*.xml</include>
+                    <include>**/*.xls.png</include>
+                </includes>
+                <excludes>
+                    <exclude>eclipse-code-formatter.xml</exclude>
+                </excludes>
+            </resource>
+</build>
+```
