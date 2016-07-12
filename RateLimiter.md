@@ -19,7 +19,7 @@ public boolean tryAcquire(int permits, long timeout, TimeUnit unit) {
     checkPermits(permits);//参数检测
     long microsToWait;
     synchronized (mutex()) {//锁
-      long nowMicros = stopwatch.readMicros();//读取stopwatch创建后到此刻的微秒数（1微秒=1/1000 毫秒）
+      long nowMicros = stopwatch.readMicros();<font color=#0099ff>//读取stopwatch创建后到此刻的微秒数（1微秒=1/1000 毫秒）</font>
       if (!canAcquire(nowMicros, timeoutMicros)) {//判断是否被限流
         return false;
       } else {
