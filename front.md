@@ -1,1 +1,1 @@
-1.a标签不让跳转：`<a href='javascript:void(0)'>link</a>`
+1.[tips](tips)
