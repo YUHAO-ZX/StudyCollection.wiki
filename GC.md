@@ -11,3 +11,9 @@
 2.jstat －gc PID 2000（刷新间隔时间）
 说明：结果S0C，S1C  表示改servior区的容量，单位KB
 ```
+
+#### jmap
+```
+1.查看内存中对象数目：./jmap -histo -F PID
+2.dump内存：jmap -dump:format=b,file=文件名 [pid]
+```
