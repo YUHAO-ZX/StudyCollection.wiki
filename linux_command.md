@@ -42,3 +42,8 @@ rates：分别表示过去 2s 10s 40s 的平均流量
 ```
 修改root密码：sudo passwd
 ```
+
+### 查看系统版本
+```
+cat /proc/version
+```
