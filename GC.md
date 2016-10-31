@@ -6,5 +6,8 @@
 ```
 1.查看各内存区使用占比和gc次数，时间
 ＝＝》》
-jstat -gcutil PID 2000（刷新间隔时间）
+命令：jstat -gcutil PID 2000（刷新间隔时间）
+
+2.jstat －gc PID 2000（刷新间隔时间）
+说明：结果S0C，S1C  表示改servior区的容量，单位KB
 ```
