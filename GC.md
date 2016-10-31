@@ -17,3 +17,8 @@
 1.查看内存中对象数目：./jmap -histo -F PID
 2.dump内存：jmap -dump:format=b,file=文件名 [pid]
 ```
+
+#### jstack
+```
+查看线程状态：./jstack -F PID
+```
