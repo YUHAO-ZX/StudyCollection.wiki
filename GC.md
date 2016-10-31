@@ -32,3 +32,7 @@ UI工具，全面监控虚拟机状态
 
 ### 3.启动参数
 
+
+### 4.相关参考
+[jstat说明](http://blog.sina.com.cn/s/blog_5f5716580100u76r.html)
+－
