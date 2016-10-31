@@ -1,4 +1,5 @@
 ### 1.理论
+[原理](http://www.cnblogs.com/hnrainll/archive/2013/11/06/3410042.html)
 
 ### 2.工具
 
