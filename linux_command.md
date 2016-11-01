@@ -43,7 +43,13 @@ rates：分别表示过去 2s 10s 40s 的平均流量
 修改root密码：sudo passwd
 ```
 
-### 查看系统版本
+### 查看系统信息
 ```
+1.系统版本
 cat /proc/version
+
+2.套接字使用情况
+cat /proc/net/sockstat
+
+
 ```
