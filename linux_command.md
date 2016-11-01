@@ -48,7 +48,7 @@ rates：分别表示过去 2s 10s 40s 的平均流量
 1.系统版本
 cat /proc/version
 
-2.套接字使用情况
+2.套接字使用情况（可快速查看端口占用数目）
 cat /proc/net/sockstat
 
 
