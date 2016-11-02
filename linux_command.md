@@ -57,5 +57,8 @@ cat /proc/version
 2.套接字使用情况（可快速查看端口占用数目）
 cat /proc/net/sockstat
 
+3.查看系统最大线程数
+cat /proc/sys/kernel/threads-max
+
 
 ```
