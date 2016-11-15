@@ -33,6 +33,7 @@ rates：分别表示过去 2s 10s 40s 的平均流量
 ```
 流量监控，系统一般自带
 ```
+[查看具体端口流量](http://blog.sina.com.cn/s/blog_517e2e1b01010kme.html)
 
 ### grep
 
