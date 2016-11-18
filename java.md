@@ -14,3 +14,9 @@ if(b.compareAndSet(false,true)){
 此效率比synchronized，快至少3倍
 
 ```
+
+### 3.android热修复
+```
+原理：获取classLoader进行动态替换
+tinker
+```
