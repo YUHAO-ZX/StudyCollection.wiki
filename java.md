@@ -3,3 +3,14 @@
 StopWatch.class.getResource("").getPath();
 result:file:/Users/niceday/.m2/repository/commons-lang/commons-lang/2.6/commons-lang-2.6.jar!/org/apache/commons/lang/time/
 ```
+
+### 2.AtomicBoolean
+```
+AtomicBoolean b = new AtomicBoolean(false);
+if(b.compareAndSet(false,true)){
+   //初始化工作
+}
+
+此效率比synchronized，快至少3倍
+
+```
