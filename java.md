@@ -21,3 +21,10 @@ if(b.compareAndSet(false,true)){
 工具：tinker
 链接：https://github.com/baidao/tinker-manager
 ```
+
+### 4.自旋
+```
+生产消费者模式，当消费快于生产的时候，可以用自旋＋Thread.yield();来防止空转
+
+自旋是为了防止线程消费慢，yield是防止不断空转
+```
