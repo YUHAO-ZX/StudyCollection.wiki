@@ -18,5 +18,6 @@ if(b.compareAndSet(false,true)){
 ### 3.android热修复
 ```
 原理：获取classLoader进行动态替换
-tinker
+工具：tinker
+链接：https://github.com/baidao/tinker-manager
 ```
