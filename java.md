@@ -42,3 +42,10 @@ if(b.compareAndSet(false,true)){
 ### 6.unsafe
 ```
 ```
+
+### 7.有问题的共享（假共享）
+```
+http://ifeve.com/false-sharing/
+http://ifeve.com/disruptor-cacheline-padding/
+disruptor 中使用了相关方法提高性能
+```
