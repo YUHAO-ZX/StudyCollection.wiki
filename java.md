@@ -28,3 +28,9 @@ if(b.compareAndSet(false,true)){
 
 自旋是为了防止线程消费慢，yield是防止不断空转
 ```
+
+### 5.生产消费模型
+```
+非分布式的情况使用：blockqueue,性能高点的用：disruptor
+分布式使用：消息，如kafuka
+```
