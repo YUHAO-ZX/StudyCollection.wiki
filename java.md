@@ -55,3 +55,9 @@ disruptor 中使用了相关方法提高性能
 http://ifeve.com/disruptor-memory-barrier/
 volatile:是机器指令，表示在操作有此标准的对象的时候，所有cpu缓存中应该是修改后的最新值。会刷新此值的缓存，从而不需要考虑对该字段进行加锁
 ```
+
+### 9.disruptor
+```
+1.ringBuffer容量为什么要是2的次方
+答：方便快速计算数组下标，sequenceId & (容量－1)    比  ％   更快
+```
