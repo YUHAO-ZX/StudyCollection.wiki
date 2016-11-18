@@ -33,4 +33,8 @@ if(b.compareAndSet(false,true)){
 ```
 非分布式的情况使用：blockqueue,性能高点的用：disruptor
 分布式使用：消息，如kafuka
+
+为什么需要生产消费模型：
+1.系统之间或则模块之间解耦：多消费者，多生产者问题
+2.控制并发顺序
 ```
