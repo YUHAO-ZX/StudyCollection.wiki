@@ -11,4 +11,14 @@
 #### 8.由于纪伊项目也是一个Maven项目在pom.xml文件中声明的groupId，artifactId和version用来生成一个ReleaseId唯一标识您的应用程序内的项目。这使得从项目中的新KieContainer的创建通过传递它ReleaseId的KieServices。
 #### 9. KieFileSystem   KieModule.xml 也可以不用声明和创建，可以通过KieFileSystem来创建
 #### 10. KieModuleModel  用于没有KieModule.xml文件声明，使用KieFileSystem来动态定义kbase，ksession配置
-#### 11.
+#### 11. KieBuilder   所有资源最后最后通过KieFileSystem抽象到KieBuilder
+#### 12. KieRepository  KieModule的容器，这里放着KieFileSystem中的KieModule
+```
+KieServices kieServices = KieServices.Factory.get();
+KieFileSystem kfs = ...
+kieServices.newKieBuilder( kfs ).buildAll();
+KieContainer kieContainer = kieServices.newKieContainer(kieServices.getRepository().
+```
+#### 13.
+#### 14.
+#### 15.
