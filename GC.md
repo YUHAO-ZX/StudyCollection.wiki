@@ -37,3 +37,20 @@
 ### 4.相关参考
 [jstat说明](http://blog.sina.com.cn/s/blog_5f5716580100u76r.html)
 －
+
+### 垃圾回收算法
+```
+http://www.tuicool.com/articles/jq2yIza
+http://blog.takipi.com/garbage-collectors-serial-vs-parallel-vs-cms-vs-the-g1-and-whats-new-in-java-8/
+
+!FULL GC 一定会stop the world
+!Perm永久代空间不足会触发Full GC，可以让CMS清理永久代的空间。设置CMSClassUnloadingEnabled即可
+!
+-XX:+UseParNewGC 
+指定在 New Generation 使用 parallel collector, 是 UseParallelGC 的 gc 的升级版本 , 有更好的性能或者优点 , 可以和 CMS gc 一起使用
+
+1.The Serial Collector  单线程清理，慢
+2.The Parallel / Throughput collector  YGC 会STW 多线程清理
+3.CMS      YGC不回STW   标记清理
+4.G1（JDK8）
+```
