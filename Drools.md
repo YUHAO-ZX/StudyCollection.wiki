@@ -83,8 +83,29 @@ ExecutionResults bresults =
 Cheese stilton = bresults.getValue( "stilton" );
 ```
 #### 21. StatelessKieSession 
-#### 22.
-#### 23.
+#### 22. KieMarshallers 用于编组kiesessioin和取消kiesession编组
+#### 23. 事务,除了代码层面，还有具体的数据源和事务配置，具体见文档
+```
+KieServices kieServices = KieServices.Factory.get();
+Environment env = kieServices.newEnvironment();
+env.set( EnvironmentName.ENTITY_MANAGER_FACTORY,
+         Persistence.createEntityManagerFactory( "emf-name" ) );
+env.set( EnvironmentName.TRANSACTION_MANAGER,
+         TransactionManagerServices.getTransactionManager() );
+
+// KieSessionConfiguration may be null, and a default will be used
+KieSession ksession =
+        kieServices.getStoreServices().newKieSession( kbase, null, env );
+int sessionId = ksession.getId();
+
+UserTransaction ut =
+  (UserTransaction) new InitialContext().lookup( "java:comp/UserTransaction" );
+ut.begin();
+ksession.insert( data1 );
+ksession.insert( data2 );
+ksession.startProcess( "process1" );
+ut.commit();
+```
 #### 24.
 #### 25.
 #### 26.
