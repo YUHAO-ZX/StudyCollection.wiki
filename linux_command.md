@@ -67,3 +67,11 @@ cat /proc/sys/kernel/threads-max
 
 
 ```
+
+### window上传下载
+```
+安装：apt-get install lrzsz
+下载：sz
+上传：rz -be
+
+```
