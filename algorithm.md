@@ -1,0 +1,1 @@
+1.查找频繁集算法（FP-growth）：http://www.cnblogs.com/fengfenggirl/p/associate_fpgowth.html
