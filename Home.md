@@ -23,3 +23,5 @@
 12.[Drools](Drools)
 
 13.[算法](algorithm)
+
+14.[算法](scala)
