@@ -24,3 +24,10 @@
 
 >9)`@`
 
+###3.特性
+
+* 多行字符：
+`"""sdfasdfasdfasdf
+asdfasdf
+asdfasdfasdf"""`
+
