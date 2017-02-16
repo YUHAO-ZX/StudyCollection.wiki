@@ -24,4 +24,4 @@
 
 13.[算法](algorithm)
 
-14.[算法](scala)
+14.[scala](scala)
