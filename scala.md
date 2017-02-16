@@ -27,4 +27,6 @@
 ###3.特性
 
 * 多行字符：由两个`"""`包围
-* 
+* 变量：
+1. var myVar : String = "Foo"     ==     String myVar = "Foo"
+2. val myVal : String = "Foo"     ==     final String myVar = "Foo"
