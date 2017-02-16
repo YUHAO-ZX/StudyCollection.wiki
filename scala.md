@@ -26,10 +26,5 @@
 
 ###3.特性
 
-* 多行字符：
-`"""sdfasdfasdfasdf
-
-asdfasdf
-
-asdfasdfasdf"""`
-
+* 多行字符：由两个`"""`包围
+* 
