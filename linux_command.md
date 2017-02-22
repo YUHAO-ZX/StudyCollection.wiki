@@ -75,3 +75,16 @@ cat /proc/sys/kernel/threads-max
 上传：rz -be
 
 ```
+
+### awk
+```
+awk '过滤条件  [BEGIN{...}][{执行命令} END{...}]'
+参考文档：http://www.gnu.org/software/gawk/manual/gawk.html
+通过命令文件：awk -f source-file input-file1 input-file2
+冲突字符处理：http://www.gnu.org/software/gawk/manual/gawk.html#Escape-Sequences
+另外一种特殊字符处理：awk -v sq="'" 'BEGIN { print "Here is a single quote <" sq ">" }'    定义变量
+正则表达式：awk '/li/ { print $0 }' mail-list   /正则表达式/  用于过滤和匹配
+内置方法：1.length($0)  求长度   2.rand()  随机数    
+定义变量是无需声明：ls -l files | awk '{ x += $5 }  END { print "total bytes: " x }'   其中的X是没有提前声明的
+
+```
