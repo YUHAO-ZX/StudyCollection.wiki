@@ -86,5 +86,6 @@ awk '过滤条件  [BEGIN{...}][{执行命令} END{...}]'
 正则表达式：awk '/li/ { print $0 }' mail-list   /正则表达式/  用于过滤和匹配
 内置方法：1.length($0)  求长度   2.rand()  随机数    
 定义变量是无需声明：ls -l files | awk '{ x += $5 }  END { print "total bytes: " x }'   其中的X是没有提前声明的
+查owl日志，耗时发掘：grep cost_time owl_2017-02-22.log | grep ' 17:20:57' |  awk -F '\001' '{print $8 }' | awk -F '\004' '{if($1>0)print $1}'
 
 ```
