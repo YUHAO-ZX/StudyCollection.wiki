@@ -23,6 +23,7 @@
 #### jstack
 ```
 查看线程状态：./jstack -F PID
+可能会有用户权限限制：需要ps -ef |grep tomcat 查看进程用户，然后sudo -u 用户名 jstack PID
 ```
 
 #### Jprofile
