@@ -40,6 +40,7 @@ rates：分别表示过去 2s 10s 40s 的平均流量
 ```
 1.反向grep：grep -v file_name
 2.grep 或：grep 'TIME|LISTEN' -E
+3.grep -m 3  fileName  查询3行
 ```
 
 ### wc 统计
