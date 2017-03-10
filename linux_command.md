@@ -90,3 +90,8 @@ awk '过滤条件  [BEGIN{...}][{执行命令} END{...}]'
 查owl日志，耗时发掘：grep cost_time owl_2017-02-22.log | grep ' 17:20:57' |  awk -F '\001' '{print $8 }' | awk -F '\004' '{if($1>0)print $1}'
 
 ```
+
+### ps
+```
+查看某进程的线程：ps -mp pid -o THREAD,tid,time  
+```
