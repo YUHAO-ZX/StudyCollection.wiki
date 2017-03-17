@@ -1,6 +1,6 @@
 1.access_log tomcat访问日志：
 
-｀｀｀
+```
 <Engine name="Catalina" defaultHost="localhost">
       <Host name="localhost"  appBase="webapps"
             unpackWARs="true" autoDeploy="true">
@@ -11,4 +11,5 @@
     </Engine>
 
 pattern :http://tomcat.apache.org/tomcat-7.0-doc/config/valve.html#Access_Logging
-｀｀｀
+
+```
