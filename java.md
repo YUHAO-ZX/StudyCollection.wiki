@@ -101,4 +101,28 @@ class BoundedBuffer {
       }</b>
     }
   }
+
+    private void enqueue(E x) {
+        final Object[] items = this.items;
+        items[putIndex] = x;
+        //如果超出了空间，从0开始继续写
+        if (++putIndex == items.length)
+            putIndex = 0;
+        count++;
+        notEmpty.signal();
+    }
+
+    private E dequeue() {
+        final Object[] items = this.items;
+        @SuppressWarnings("unchecked")
+        E x = (E) items[takeIndex];
+        items[takeIndex] = null;
+        if (++takeIndex == items.length)
+            takeIndex = 0;
+        count--;
+        if (itrs != null)
+            itrs.elementDequeued();
+        notFull.signal();
+        return x;
+    }
 ```
