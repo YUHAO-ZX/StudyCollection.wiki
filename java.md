@@ -61,3 +61,44 @@ volatile:是机器指令，表示在操作有此标准的对象的时候，所�
 1.ringBuffer容量为什么要是2的次方
 答：方便快速计算数组下标，sequenceId & (容量－1)    比  ％   更快
 ```
+
+### 10.java condition  实现阻塞队列
+```
+class BoundedBuffer {
+    <b>final Lock lock = new ReentrantLock();</b>
+    final Condition notFull  = <b>lock.newCondition(); </b>
+    final Condition notEmpty = <b>lock.newCondition(); </b>
+ 
+    final Object[] items = new Object[100];
+    int putptr, takeptr, count;
+ 
+    public void put(Object x) throws InterruptedException {
+      <b>lock.lock();
+      try {</b>
+        while (count == items.length)
+          <b>notFull.await();</b>
+        items[putptr] = x;
+        if (++putptr == items.length) putptr = 0;
+        ++count;
+        <b>notEmpty.signal();</b>
+      <b>} finally {
+        lock.unlock();
+      }</b>
+    }
+ 
+    public Object take() throws InterruptedException {
+      <b>lock.lock();
+      try {</b>
+        while (count == 0)
+          <b>notEmpty.await();</b>
+        Object x = items[takeptr];
+        if (++takeptr == items.length) takeptr = 0;
+        --count;
+        <b>notFull.signal();</b>
+        return x;
+      <b>} finally {
+        lock.unlock();
+      }</b>
+    }
+  }
+```
