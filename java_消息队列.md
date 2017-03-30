@@ -101,4 +101,47 @@ _**问题：**_
     }
 ```
 
+3.另外一种策略：SleepingWaitStrategy
+```
+    @Override
+    public long waitFor(final long sequence, Sequence cursor, final Sequence dependentSequence, final SequenceBarrier barrier)
+        throws AlertException, InterruptedException
+    {
+        long availableSequence;
+        int counter = RETRIES;
 
+        while ((availableSequence = dependentSequence.get()) < sequence)
+        {
+            counter = applyWaitMethod(barrier, counter);
+        }
+
+        return availableSequence;
+    }
+
+    @Override
+    public void signalAllWhenBlocking()
+    {
+    }
+
+    private int applyWaitMethod(final SequenceBarrier barrier, int counter)
+        throws AlertException
+    {
+        barrier.checkAlert();
+
+        if (counter > 100)
+        {
+            --counter;
+        }
+        else if (counter > 0)
+        {
+            --counter;
+            Thread.yield();
+        }
+        else
+        {
+            LockSupport.parkNanos(1L);
+        }
+
+        return counter;
+    }
+```
