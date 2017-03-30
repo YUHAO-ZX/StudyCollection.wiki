@@ -190,3 +190,22 @@ private static final int SPIN_TRIES = 100;
 ```
 
 ### 5.disruptor 其他优化
+```
+1.volatile 对象:内存屏障    保证总是读取到最新的值
+    .对对象写后会将最新值同步到所有CPU缓存
+    .对对象读之前会将最新值获取
+
+有了内存屏障，那么在做自旋判断的时候将可以放心进行判断，不需要担心取到了别的线程已经改后的值
+
+     /**
+     * Perform a volatile read of this sequence's value.
+     * 
+     * @return The current value of the sequence.
+     */
+    public long get()
+    {
+        return unsafe.getLongVolatile(paddedValue, valueOffset);
+    }
+
+2.
+```
