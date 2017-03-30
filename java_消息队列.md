@@ -207,5 +207,34 @@ private static final int SPIN_TRIES = 100;
         return unsafe.getLongVolatile(paddedValue, valueOffset);
     }
 
-2.
+2.对cpu和内存间缓存的优化
+    .cpu和内存间缓存目前机器一般用64byte为单位进行缓存，如缓存8byte的long，会将其前或后的变量进行缓存
+    .如果其中有某个变量发生了变化，那么会对整个64byte进行缓存失效或者重新加载
+    .这样变量的变动会相互影响
+    .故disruptor用占为的方式进行了优化
+    .代码解析
+            static final long INITIAL_VALUE = -1L;
+            private static final Unsafe unsafe;
+            private static final long valueOffset;
+
+            static
+            {
+            unsafe = Util.getUnsafe();
+            final int base = unsafe.arrayBaseOffset(long[].class);
+            final int scale = unsafe.arrayIndexScale(long[].class);
+            valueOffset = base + (scale * 7);
+            }
+            //使用15＊8 ＝ 120byte  来占位，取paddedValue[7] 做为其业务值
+            private final long[] paddedValue = new long[15];
+
+//get方法
+          /**
+          * Perform a volatile read of this sequence's value.
+          * 
+          * @return The current value of the sequence.
+          */
+         public long get()
+         {
+             return unsafe.getLongVolatile(paddedValue, valueOffset);
+         }
 ```
