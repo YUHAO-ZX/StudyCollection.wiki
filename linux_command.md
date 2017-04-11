@@ -95,3 +95,33 @@ awk '过滤条件  [BEGIN{...}][{执行命令} END{...}]'
 ```
 查看某进程的线程：ps -mp pid -o THREAD,tid,time  
 ```
+
+### expect  用于存在交互的自动化命令
+```
+例如：
+{
+xs=`go run /root/shell/token.go ${secret} | awk '{print $1}'`
+expect -c "set timeout 200;
+spawn -noecho ssh yuey@10.0.19.92 \"scp yuey@${LOCAL}:~/${MODULE}.war ${MODULE}${ENV}.war;scp ${MODULE}${ENV}.war ${online_host}:~/ROOT.war ;ssh ${online_host} \\\"sudo cp /home/yuey/ROOT.war /home/jm/tomcat/webapps;sudo /etc/init.d/tomcat stop;sudo /etc/init.d/tomcat start\\\"\";
+expect PASSWD+TOKEN:;
+send Moon123!${xs}\r;
+interact;";
+}
+
+expect -c '命令串'   --用于进入expect环境，并执行命令
+
+spawn 开启一个新的进程（必须在进入expect环境后才能使用，是expect的语法），expect的实现其实就是和这些进程打交道的
+
+expect PASSWD+TOKEN:   等待｀PASSWD+TOKEN:｀的出现
+
+send Moon123!${xs}\r;  发送用户名和密码
+
+
+```
+
+### ssh 远程命令执行
+```
+ssh yuey@10.0.19.92 "scp yuey@${LOCAL}:~/${MODULE}.war ${MODULE}${ENV}.war;scp ${MODULE}${ENV}.war ${online_host}:~/ROOT.war ;ssh ${online_host} \"sudo cp /home/yuey/ROOT.war /home/jm/tomcat/webapps;sudo /etc/init.d/tomcat stop;sudo /etc/init.d/tomcat start\""
+
+ssh 目标机器  "需要执行的命令"   --如果命令中包含  "  需要做转义 \"  命令之间用  ;  分割 表示顺序执行，如果用 && 表示必须要前面的命令执行完毕才能执行后面的
+```
