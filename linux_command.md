@@ -125,3 +125,10 @@ ssh yuey@10.0.19.92 "scp yuey@${LOCAL}:~/${MODULE}.war ${MODULE}${ENV}.war;scp $
 
 ssh 目标机器  "需要执行的命令"   --如果命令中包含  "  需要做转义 \"  命令之间用  ;  分割 表示顺序执行，如果用 && 表示必须要前面的命令执行完毕才能执行后面的
 ```
+
+### mac linux 自定义用户命令
+```
+1.创建或者修改~/.bashrc 文件，编写  alias jump="sh jump.sh"
+2.source ~/.bashrc 
+3.运行  jump  即可完成自定义命令的执行
+```
