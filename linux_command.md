@@ -132,3 +132,12 @@ ssh 目标机器  "需要执行的命令"   --如果命令中包含  "  需要�
 2.source ~/.bashrc 
 3.运行  jump  即可完成自定义命令的执行
 ```
+
+### 自动登录
+```
+1.客户机器：ssh-keygen -t rsa -P ''      cat /root/.ssh/id_rsa.pub >> /root/.ssh/authorized_keys
+2.目标机器：拷贝客户机器的pubkey到目标机器的authorized_keys  中
+3./etc/hosts.allow   存放了允许访问的IP列表，例如：sshd:10.16.30.69    sshd  表示进程
+4./etc/hosts.deny    存放拒绝的ip列表
+5.ssh 配置文件地址     /etc/ssh/sshd_config
+```
