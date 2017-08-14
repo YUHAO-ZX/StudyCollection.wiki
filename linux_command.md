@@ -141,3 +141,8 @@ ssh 目标机器  "需要执行的命令"   --如果命令中包含  "  需要�
 4./etc/hosts.deny    存放拒绝的ip列表
 5.ssh 配置文件地址     /etc/ssh/sshd_config
 ```
+
+### 查看当前所有环境变量
+```
+printenv
+```
